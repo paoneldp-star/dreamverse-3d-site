@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover,minimal-ui">
+  <meta name="theme-color" content="#050a18">
+  <title>DREAMVERSE 3D — Full AI Engine V6.2</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- ÉCRAN TITRE : ACTIVATION DU LOGICIEL ET DES LUMIÈRES -->
+  <div class="start-screen" id="appSplashScreen">
+    <h1>DREAMVERSE <em>3D</em></h1>
+    <p>Moteur d'Architecture Spatial et Rendu Réaliste IA</p>
+    <button class="btn-start-game" id="btnStart">JOUER</button>
+  </div>
+
+  <!-- Écran de Défaite -->
+  <div class="game-screen" id="gameOverScreen">
+    <h1>🔴 SYSTEM FAILURE</h1>
+    <div style="color:#94a3b8; margin-bottom:25px; font-size:13px;">Votre enveloppe virtuelle a été dissoute.</div>
+    <button class="choice-btn active" style="padding:12px 35px; font-size:13px;" id="btnRestart">RE-CONSTRUIRE L'AVATAR</button>
+  </div>
+
+  <div class="stage" id="canvas-container"></div>
+
+  <!-- HUD Graphique Synchrone -->
+  <div class="hud" id="mainGameHUD">
+    <div class="top-bar">
+      <div class="profile glass">
+        <strong>👤 PAONEL <span style="font-size:10px; color:#fbbf24;">NIV 3</span></strong>
+        <div style="font-size:10px; color:#94a3b8; margin-top:1px;"><span id="worldNameText">VALLEY_NEONIA</span></div>
+        <div class="xp-bar" style="margin-top:5px; width:140px;"><i class="xp-fill" id="xpBarFill" style="width: 72%;"></i></div>
+        <div class="xp-bar" style="margin-top:4px; background:#450a0a; width:140px;"><i class="hp-fill" id="hpBar" style="width: 100%;"></i></div>
+        <div style="font-size:9px; color:#f87171; text-align:right; margin-top:2px; font-weight:bold;">HP: <span id="hpText">100</span>/100</div>
+      </div>
+      <div class="resources">
+        <div class="glass" style="color:#fbbf24; cursor:pointer;" id="coinButton">🪙 <span id="coinCounter">245</span></div>
+      </div>
+    </div>
+
+    <!-- Carte miniature -->
+    <div class="map-container glass" id="miniMap" aria-hidden="true">
+      <div class="radar-ping radar-me"></div>
+    </div>
+
+    <!-- Panneau IA -->
+    <div class="ai-panel glass" id="aiPanel">
+      <h3>IA — Assistance</h3>
+      <div class="section-title">Prompts</div>
+      <div class="grid-choices">
+        <button class="choice-btn" id="btnOptimize">Optimiser</button>
+        <button class="choice-btn" id="btnScan">Scanner</button>
+        <button class="choice-btn" id="btnMap">Cartographier</button>
+        <button class="choice-btn" id="btnSummon">Convoquer</button>
+      </div>
+      <textarea class="prompt-input" id="promptInput" rows="3" placeholder="Donnez un ordre à l'IA..."></textarea>
+      <button class="btn-generate" id="btnGenerate">GÉNÉRER</button>
+      <div class="ai-log" id="aiLog">— journal IA —</div>
+    </div>
+
+    <!-- Contrôles bas (joystick & actions) -->
+    <div style="position: absolute; left: 16px; right: 16px; bottom: 16px; pointer-events: none;">
+      <div class="controls-container">
+        <div class="joystick-zone glass" id="joystick" aria-label="Joystick virtuel"></div>
+        <div class="actions" style="pointer-events: auto;">
+          <button class="btn-action" id="btnAction1">A</button>
+          <button class="btn-action primary" id="btnActionMain">⚡</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="main.js"></script>
+</body>
+</html>
